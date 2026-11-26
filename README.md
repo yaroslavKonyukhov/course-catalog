@@ -56,7 +56,8 @@ Restart `npm run dev` after creating the file.
 | `/courses` | Course list, loaded on the server from `GET /courses` |
 | `/courses/[id]` | Course page with a like button and an enrollment form |
 | `/filter` | "Electives only" filter, loaded in the browser with SWR |
-| `/login` | Sign-in stub inside the `(auth)` route group |
+| `/login` | Login form: a Server Action calls `POST /auth/login` and saves the token in an httpOnly cookie (Lab 9) |
+| `/account` | The current user from `GET /me`, and "Log out"; protected by `proxy.ts` and `verifySession()` (Lab 9) |
 
 ## What is implemented
 
@@ -248,8 +249,9 @@ Disable cache on, and the protocol from the lab: open `/filter`, click ❤ on
   `components/CourseSearch.tsx`, which keeps the query in `useState` and
   filters the list locally. Passing the cards as `React.ReactNode` keeps
   `CourseCard` a Server Component.
-- `app/(auth)/login/page.tsx` — a route group. The `(auth)` folder groups the
-  route without becoming a part of the URL, so the page is served at `/login`.
+- `app/(auth)/login/page.tsx` was a route-group stub for `/login`. In Lab 9 it was
+  removed: the real login page `app/login/page.tsx` serves the same path, and two
+  pages cannot resolve to one URL.
 
 Deployment to Vercel was not done.
 
